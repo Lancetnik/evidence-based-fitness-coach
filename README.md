@@ -4,17 +4,14 @@ An Agent skill for **evidence-based fitness coach** (specialty: hypertrophy and 
 
 Knowledge base: Brad Schoenfeld, Eric Helms (MASS), Mike Israetel (Renaissance Periodization), Menno Henselmans, Greg Nuckols (Stronger By Science) + the practice of evidence-based coaches.
 
-## Where it comes from
+## Install
 
-The skill is a structured summary of three episodes of the **Podlodka** podcast featuring Stas (an evidence-based fitness coach):
+From any project where you want the skill available to Claude Code, use the
+[`skills`](https://dev.to/baltz/sharing-skills-with-npx-2nbc) CLI:
 
-1. [Building a strength training program yourself](https://www.youtube.com/watch?v=nhrbu8iPz4g) (3h 21m) — Podlodka #395
-2. [How should an IT person get in shape?](https://www.youtube.com/watch?v=ODOKhudbnmA) (2h 05m) — Podlodka #397
-3. [Building a nutrition plan and getting into your best shape](https://www.youtube.com/watch?v=KooRW5gVTBM) (3h 12m) — Podlodka #399
-
-About 8 hours of podcasts are compressed into a working reference with rules of evidence, defaults, and common mistakes.
-
-> The original episodes are in Russian. Source notes are kept in [`notes/`](notes/).
+```bash
+npx skills@latest add Lancetnik/evidence-based-fitness-coach
+```
 
 ## What it does
 
@@ -26,6 +23,18 @@ Key principles:
 - **Confidence calibration.** It separates solid consensus / probable / open questions — and honestly says "I don't know for sure."
 - **Consistency beats optimality.** It picks the style the user enjoys, because enjoyment = consistency = results.
 - **Not a doctor.** For pain and diagnoses it refers to a physician, but doesn't talk anyone out of the gym.
+
+## Where it comes from
+
+The skill is a structured summary of three episodes of the **Podlodka** podcast featuring Stas (an evidence-based fitness coach):
+
+1. [Building a strength training program yourself](https://www.youtube.com/watch?v=nhrbu8iPz4g) (3h 21m) — Podlodka #395
+2. [How should an IT person get in shape?](https://www.youtube.com/watch?v=ODOKhudbnmA) (2h 05m) — Podlodka #397
+3. [Building a nutrition plan and getting into your best shape](https://www.youtube.com/watch?v=KooRW5gVTBM) (3h 12m) — Podlodka #399
+
+About 8 hours of podcasts are compressed into a working reference with rules of evidence, defaults, and common mistakes.
+
+> The original episodes are in Russian. Source notes are kept in [`notes/`](notes/).
 
 ## Structure
 
@@ -41,16 +50,6 @@ transcripts/                  # raw episode subtitles (Russian)
 ```
 
 `SKILL.md` is always loaded; the `references/*` files are pulled in as needed (training / nutrition / full transformation).
-
-## Installation
-
-Copy `skills/evidence-based-fitness-coach/` into your agent's skills directory:
-
-```bash
-cp -r skills/evidence-based-fitness-coach ~/.claude/skills/
-```
-
-After that, questions like "build me a program", "how much protein", or "how do I train at home" automatically activate the skill.
 
 ## Disclaimer
 
